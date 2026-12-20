@@ -338,9 +338,10 @@
   {
     "id": "it-049",
     "it": "mio",
-    "es": "mi / mío",
-    "categoria": "Determinantes",
-    "ejemplo": "Il mio italiano."
+    "es": "mío",
+    "categoria": "Pronombres",
+    "ejemplo": "Questo libro è il mio.",
+    "subcategoria": "Posesivo"
   },
   {
     "id": "it-050",
@@ -348,5 +349,165 @@
     "es": "mis / míos",
     "categoria": "Determinantes",
     "ejemplo": "I miei amici."
+  },
+  {
+    "id": "it-051",
+    "it": "tuo",
+    "es": "tuyo",
+    "categoria": "Pronombres",
+    "subcategoria": "Posesivo",
+    "ejemplo": "Questo libro è il tuo."
+  },
+  {
+    "id": "it-052",
+    "it": "suo",
+    "es": "suyo (de él / ella / usted)",
+    "categoria": "Pronombres",
+    "subcategoria": "Posesivo",
+    "ejemplo": "Questo libro è il suo."
+  },
+  {
+    "id": "it-053",
+    "it": "nostro",
+    "es": "nuestro",
+    "categoria": "Pronombres",
+    "subcategoria": "Posesivo",
+    "ejemplo": "Questo libro è il nostro."
+  },
+  {
+    "id": "it-054",
+    "it": "vostro",
+    "es": "vuestro",
+    "categoria": "Pronombres",
+    "subcategoria": "Posesivo",
+    "ejemplo": "Questo libro è il vostro."
+  },
+  {
+    "id": "it-055",
+    "it": "loro",
+    "es": "suyo (de ellos / ellas / ustedes)",
+    "categoria": "Pronombres",
+    "subcategoria": "Posesivo",
+    "ejemplo": "Questo libro è il loro."
+  },
+  {
+    "id": "it-056",
+    "it": "cosa / che / che cosa",
+    "es": "qué",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Che cosa vuoi?"
+  },
+  {
+    "id": "it-057",
+    "it": "quale",
+    "es": "cuál",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quale preferisci?"
+  },
+  {
+    "id": "it-058",
+    "it": "quali",
+    "es": "cuáles",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quali preferisci?"
+  },
+  {
+    "id": "it-059",
+    "it": "quanti",
+    "es": "cuántos",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quanti ne vuoi?"
+  },
+  {
+    "id": "it-060",
+    "it": "quando",
+    "es": "cuándo",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quando arrivi?"
+  },
+  {
+    "id": "it-061",
+    "it": "quanta",
+    "es": "cuánta",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quanta ne vuoi?"
+  },
+  {
+    "id": "it-062",
+    "it": "quante",
+    "es": "cuántas",
+    "categoria": "Pronombres",
+    "subcategoria": "Interrogativo",
+    "ejemplo": "Quante ne hai?"
+  },
+  {
+    "id": "it-063",
+    "it": "altro / altri",
+    "es": "otro / otros",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Vuoi altro?"
+  },
+  {
+    "id": "it-064",
+    "it": "alcuni / alcune",
+    "es": "algunos / algunas",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Alcune sono già arrivate."
+  },
+  {
+    "id": "it-065",
+    "it": "nessuno",
+    "es": "ninguno / nadie",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Non c’è nessuno."
+  },
+  {
+    "id": "it-066",
+    "it": "molti",
+    "es": "muchos",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Molti sono d’accordo."
+  },
+  {
+    "id": "it-067",
+    "it": "vario / varia / vari / varie",
+    "es": "variado/a; varios/as",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Ne conosco vari."
+  },
+  {
+    "id": "it-068",
+    "it": "tutto",
+    "es": "todo",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Ho capito tutto."
+  },
+  {
+    "id": "it-069",
+    "it": "abbastanza",
+    "es": "bastante / suficiente",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Ho mangiato abbastanza."
+  },
+  {
+    "id": "it-070",
+    "it": "qualcosa",
+    "es": "algo",
+    "categoria": "Pronombres",
+    "subcategoria": "Indefinido",
+    "ejemplo": "Vuoi qualcosa?"
   }
 ]

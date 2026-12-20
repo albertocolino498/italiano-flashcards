@@ -34,6 +34,7 @@ main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh 
 
 .stat-learned{text-align:left;color:var(--ink);cursor:pointer}.stat-learned small{color:var(--green)}.stat-learned:hover{border-color:var(--green)}
 .library-filters{display:flex;gap:8px;margin-bottom:12px;flex-shrink:0}.library-filters button{flex:1;background:white;border:1px solid var(--line);border-radius:11px;padding:10px;font-weight:700;font-size:13px}.library-filters button.active{background:var(--green);color:white;border-color:var(--green)}.word-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}.item button.learned-tag{background:#dbeee2;color:#176247;border-color:#bad5c2;font-size:12px;font-weight:700;padding:10px 7px}.item>div:first-child{min-width:0;overflow-wrap:anywhere}
+.tag{max-width:calc(100% - 85px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flash.swipe-easy .tag,.flash.swipe-hard .tag{opacity:0}
 </style>
 </head>
 <body><main>
@@ -52,7 +53,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch{$('
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function refill(){let cat=$('category').value;queue=vocab.filter(w=>!isLearned(w)&&(!cat||w.categoria===cat)&&(mode==='all'||isDue(w)));shuffle(queue);initial=queue.length;done=0;next();}
 function next(){current=queue.shift()||null;flipped=false;render()}
-function render(){const active=!!current;$('session').hidden=!active;$('empty').hidden=active;if(!active)return;$('card').classList.toggle('answer',flipped);$('face').setAttribute('aria-label',flipped?'Ocultar traducción':'Mostrar traducción');let showItalian=reverse===flipped;$('tag').textContent=current.categoria;$('language').textContent=showItalian?'Italiano':'Español';$('word').textContent=showItalian?current.it:current.es;$('example').textContent=current.ejemplo||'';$('example').hidden=!flipped||!current.ejemplo;$('hint').textContent=flipped?'Toca para volver':'Toca para descubrir';$('ratings').hidden=!flipped;$('count').textContent=done+' / '+initial;$('bar').style.width=(initial?done/initial*100:0)+'%';}
+function categoryLabel(w){return w.subcategoria?(w.categoria==='Pronombres'?'Pronombre':w.categoria)+' '+w.subcategoria.toLowerCase():w.categoria}
+function render(){const active=!!current;$('session').hidden=!active;$('empty').hidden=active;if(!active)return;$('card').classList.toggle('answer',flipped);$('face').setAttribute('aria-label',flipped?'Ocultar traducción':'Mostrar traducción');let showItalian=reverse===flipped;$('tag').textContent=categoryLabel(current);$('language').textContent=showItalian?'Italiano':'Español';$('word').textContent=showItalian?current.it:current.es;$('example').textContent=current.ejemplo||'';$('example').hidden=!flipped||!current.ejemplo;$('hint').textContent=flipped?'Toca para volver':'Toca para descubrir';$('ratings').hidden=!flipped;$('count').textContent=done+' / '+initial;$('bar').style.width=(initial?done/initial*100:0)+'%';}
 function speak(w){if(!w)return;if(!('speechSynthesis' in window)){ $('status').textContent='Pronunciación no disponible en este navegador.';$('status').hidden=false;return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(w.it);u.lang='it-IT';u.rate=.85;let voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('it'));if(voice)u.voice=voice;speechSynthesis.speak(u)}
 function grade(type){
  if(!current)return;
@@ -73,9 +75,9 @@ function setListMode(m){listMode=m;$('libraryAll').classList.toggle('active',m==
 function list(){
  const q=$('search').value.toLowerCase().trim(),container=$('list');
  container.replaceChildren();
- vocab.filter(w=>(listMode!=='learned'||isLearned(w))&&[w.it,w.es,w.categoria].join(' ').toLowerCase().includes(q)).forEach(w=>{
+ vocab.filter(w=>(listMode!=='learned'||isLearned(w))&&[w.it,w.es,w.categoria,w.subcategoria,categoryLabel(w)].join(' ').toLowerCase().includes(q)).forEach(w=>{
   const row=document.createElement('div');row.className='item';
-  const txt=document.createElement('div'),it=document.createElement('strong'),es=document.createElement('small');it.textContent=w.it;es.textContent=w.es+' · '+w.categoria;txt.append(it,es);row.append(txt);
+  const txt=document.createElement('div'),it=document.createElement('strong'),es=document.createElement('small');it.textContent=w.it;es.textContent=w.es+' · '+categoryLabel(w);txt.append(it,es);row.append(txt);
   const controls=document.createElement('div');controls.className='word-controls';
   if(isLearned(w)){const tag=document.createElement('button');tag.className='learned-tag';tag.textContent='✓ Aprendida';tag.setAttribute('aria-label','Quitar aprendida: '+w.it);tag.title='Quitar etiqueta de aprendida';tag.onclick=()=>removeLearned(w);controls.append(tag)}
   const audio=document.createElement('button');audio.textContent='♪';audio.setAttribute('aria-label','Escuchar '+w.it);audio.onclick=()=>speak(w);controls.append(audio);row.append(controls);container.append(row);
