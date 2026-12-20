@@ -35,6 +35,8 @@ main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh 
 .stat-learned{text-align:left;color:var(--ink);cursor:pointer}.stat-learned small{color:var(--green)}.stat-learned:hover{border-color:var(--green)}
 .library-filters{display:flex;gap:8px;margin-bottom:12px;flex-shrink:0}.library-filters button{flex:1;background:white;border:1px solid var(--line);border-radius:11px;padding:10px;font-weight:700;font-size:13px}.library-filters button.active{background:var(--green);color:white;border-color:var(--green)}.word-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}.item button.learned-tag{background:#dbeee2;color:#176247;border-color:#bad5c2;font-size:12px;font-weight:700;padding:10px 7px}.item>div:first-child{min-width:0;overflow-wrap:anywhere}
 .tag{max-width:calc(100% - 85px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flash.swipe-easy .tag,.flash.swipe-hard .tag{opacity:0}
+
+#libraryHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-shrink:0}#libraryHeading h2{margin:0}.add-word{border:0;border-radius:11px;background:var(--green);color:white;padding:10px 12px;font-size:13px;font-weight:750;white-space:nowrap}dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:18px;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#172e2977}dialog h2{margin:0}.add-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.add-head button,.disconnect{background:white;border:1px solid var(--line);border-radius:10px;padding:8px}.word-form{display:grid;gap:10px}.word-form label{font-size:13px;font-weight:650;display:grid;gap:4px}.word-form input,.word-form select{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;font-size:16px;color:var(--ink)}.word-form p{font-size:12px;color:var(--muted);margin:0;line-height:1.4}.word-form a{color:var(--green)}.word-form .form-status{font-size:13px;color:var(--red)}.word-form .primary:disabled{opacity:.5}.word-form .disconnect{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body><main>
@@ -42,8 +44,21 @@ main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh 
 <div class="stats"><div class="stat"><b id="total">—</b><small>Palabras</small></div><div class="stat"><b id="due">—</b><small>Por repasar</small></div><button class="stat stat-learned" id="learnedStat" aria-label="Ver palabras aprendidas"><b id="learned">—</b><small>Aprendidas ›</small></button></div>
 <div id="status" class="status" role="status" hidden></div>
 <section id="study"><div id="session"><div class="progress"><div class="track"><span id="bar"></span></div><span id="count"></span></div><div class="swipe-area"><div class="flash" id="card"><button class="card-face" id="face" aria-label="Mostrar traducción"><span class="tag" id="tag"></span><span class="swipe-label" id="swipeLabel" aria-hidden="true"></span><span class="language" id="language"></span><span class="word" id="word"></span><span class="example" id="example" hidden></span><span class="hint" id="hint">Toca para descubrir</span></button><button class="audio" id="audio" aria-label="Escuchar italiano" title="Escuchar italiano">♫</button></div></div><div class="swipe-legend" aria-hidden="true"><span>← Fácil</span><span>Difícil →</span></div><div id="actions"><div class="ratings" id="ratings" hidden><button class="again" data-grade="again">Repetir<small>Ahora</small></button><button class="hard" data-grade="hard">Difícil<small>Mañana</small></button><button class="easy" data-grade="easy">Fácil<small>Aprendida</small></button></div></div><div class="secondary"><button id="skip">Saltar →</button><button id="shuffle">Mezclar ↻</button></div></div><div class="empty" id="empty" hidden><h2>Bravissimo!</h2><p>No tienes más palabras pendientes en esta selección.</p><button class="primary" id="practiceAll">Practicar todas</button></div><p class="note">Tu progreso se guarda en este dispositivo.</p><div class="toolbar"><button id="dueMode" class="active">Hoy</button><button id="allMode">Todas</button><select id="category" aria-label="Categoría"><option value="">Categoría</option></select><button class="switch" id="direction" aria-label="Cambiar idioma de origen">IT → ES</button></div></section>
-<section id="library" hidden><h2>Mi vocabulario</h2><div class="library-filters"><button id="libraryAll" class="active" aria-pressed="true">Todas</button><button id="libraryLearned" aria-pressed="false">Aprendidas</button></div><input id="search" type="search" placeholder="Buscar en italiano o español…" aria-label="Buscar vocabulario"><div id="list"></div></section>
-</main><nav class="nav" aria-label="Navegación"><button id="studyTab" class="active"><span>▣</span>Estudiar</button><button id="libraryTab"><span>≡</span>Vocabulario</button></nav>
+<section id="library" hidden><div id="libraryHeading"><h2>Mi vocabulario</h2><button class="add-word" id="addWord">+ Añadir palabra</button></div><div class="library-filters"><button id="libraryAll" class="active" aria-pressed="true">Todas</button><button id="libraryLearned" aria-pressed="false">Aprendidas</button></div><input id="search" type="search" placeholder="Buscar en italiano o español…" aria-label="Buscar vocabulario"><div id="list"></div></section>
+<dialog id="addDialog" aria-labelledby="addTitle">
+<div class="add-head"><h2 id="addTitle">Añadir palabra</h2><button type="button" id="closeAdd" aria-label="Cerrar">✕</button></div>
+<form id="wordForm" class="word-form" autocomplete="off">
+<label>Italiano<input id="newIt" required maxlength="160" placeholder="p. ej. qualcuno"></label>
+<label>Español<input id="newEs" required maxlength="160" placeholder="p. ej. alguien"></label>
+<label>Categoría<select id="newCat" required></select></label>
+<label>Subcategoría (opcional)<input id="newSub" maxlength="60" placeholder="p. ej. Indefinido" list="subcategories"></label>
+<datalist id="subcategories"><option value="Posesivo"><option value="Interrogativo"><option value="Indefinido"></datalist>
+<label>Ejemplo en italiano (opcional)<input id="newExample" maxlength="300"></label>
+<div id="tokenArea"><label>Token de GitHub<input type="password" id="githubToken" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="github_pat_…"></label><p>Crea un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">token de acceso granular</a> para este repositorio con permiso Contents: Read and write y caducidad corta. Solo se conserva en memoria mientras esta página está abierta. No se guarda ni se publica.</p></div>
+<button type="button" id="disconnectGitHub" class="disconnect" hidden>Desconectar GitHub de esta sesión</button>
+<p id="addStatus" class="form-status" role="status" hidden></p>
+<button type="submit" class="primary" id="saveWord">Guardar en GitHub</button>
+</form></dialog></main><nav class="nav" aria-label="Navegación"><button id="studyTab" class="active"><span>▣</span>Estudiar</button><button id="libraryTab"><span>≡</span>Vocabulario</button></nav>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let vocab=[],queue=[],current=null,flipped=false,reverse=false,mode='due',initial=0,done=0,progress={},listMode='all',studyDirty=false;
@@ -158,6 +173,77 @@ window.addEventListener('pointermove',e=>{
 window.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endSwipe(e.pointerId)});
 window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(e.pointerId,true)});
 window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
-async function load(){try{let r=await fetch('./vocabulario.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let data=await r.json();if(!Array.isArray(data)||!data.every(w=>w.id&&w.it&&w.es&&w.categoria))throw Error('Formato inválido');vocab=data;for(let cat of [...new Set(vocab.map(w=>w.categoria))].sort()){let o=document.createElement('option');o.value=cat;o.textContent=cat;$('category').append(o)}stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar vocabulario.json. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
+
+const API='https://api.github.com/repos/albertocolino498/italiano-flashcards/contents/vocabulario.json';
+const PENDING_KEY='parole-published-pending-v1';
+let githubSessionToken='',savingWord=false;
+const validVocab=data=>Array.isArray(data)&&data.every(w=>w&&typeof w.id==='string'&&typeof w.it==='string'&&typeof w.es==='string'&&typeof w.categoria==='string');
+function refreshCategories(){
+ const selected=$('category').value,cat=$('category');cat.replaceChildren(new Option('Categoría',''));
+ for(const name of [...new Set(vocab.map(w=>w.categoria))].sort())cat.add(new Option(name,name));
+ cat.value=selected;
+}
+function tokenUI(){const active=!!githubSessionToken;$('tokenArea').hidden=active;$('githubToken').required=!active;$('disconnectGitHub').hidden=!active;}
+function addStatus(message){$('addStatus').textContent=message;$('addStatus').hidden=!message;}
+function pendingWords(){try{const p=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]');return validVocab(p)?p:[]}catch{return []}}
+function storePending(p){try{localStorage.setItem(PENDING_KEY,JSON.stringify(p))}catch{}}
+function mergePending(data){const ids=new Set(data.map(w=>w.id)),pending=pendingWords().filter(w=>!ids.has(w.id));storePending(pending);return data.concat(pending)}
+$('addWord').onclick=()=>{
+ $('wordForm').reset();$('newCat').replaceChildren(new Option('Selecciona una categoría',''));
+ for(const name of [...new Set(vocab.map(w=>w.categoria))].sort())$('newCat').add(new Option(name,name));
+ tokenUI();addStatus('');$('addDialog').showModal();
+};
+$('closeAdd').onclick=()=>{if(!savingWord)$('addDialog').close()};
+$('addDialog').addEventListener('cancel',e=>{if(savingWord)e.preventDefault()});
+$('addDialog').addEventListener('close',()=>{$('githubToken').value=''});
+$('disconnectGitHub').onclick=()=>{githubSessionToken='';$('githubToken').value='';tokenUI()};
+function encodeUtf8(str){return btoa(Array.from(new TextEncoder().encode(str),b=>String.fromCharCode(b)).join(''))}
+function decodeUtf8(str){return new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
+function ghHeaders(token){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}
+function ghError(status){
+ if(status===401||status===403||status===404)return 'GitHub rechazó el acceso. Comprueba el token, su caducidad y el permiso Contents: Read and write.';
+ if(status===409||status===422)return 'El JSON cambió mientras guardabas. Inténtalo de nuevo.';
+ if(status===429)return 'GitHub ha limitado las solicitudes. Inténtalo más tarde.';
+ return 'GitHub no pudo guardar la palabra (HTTP '+status+').';
+}
+async function publishWord(word,token){
+ for(let attempt=0;attempt<2;attempt++){
+  const r=await fetch(API+'?ref=main',{headers:ghHeaders(token),cache:'no-store',redirect:'error'});
+  if(!r.ok)throw Object.assign(new Error(ghError(r.status)),{status:r.status});
+  const file=await r.json();if(file.encoding!=='base64'||!file.sha)throw Error('No se pudo leer el JSON actual.');
+  const data=JSON.parse(decodeUtf8(file.content));
+  if(!validVocab(data))throw Error('El JSON de GitHub no tiene el formato esperado.');
+  const normalized=s=>s.trim().normalize('NFC').toLocaleLowerCase();
+  if(data.some(w=>normalized(w.it)===normalized(word.it)&&normalized(w.es)===normalized(word.es)&&w.categoria===word.categoria&&(w.subcategoria||'').toLowerCase()===(word.subcategoria||'').toLowerCase()))throw Error('Esta palabra ya existe en esa categoría.');
+  const updated=data.concat(word);
+  const put=await fetch(API,{method:'PUT',headers:ghHeaders(token),redirect:'error',body:JSON.stringify({message:'Añadir palabra al vocabulario',content:encodeUtf8(JSON.stringify(updated,null,2)+'\n'),sha:file.sha,branch:'main'})});
+  if(put.ok)return updated;
+  if((put.status===409||put.status===422)&&attempt===0)continue;
+  throw Object.assign(new Error(ghError(put.status)),{status:put.status});
+ }
+}
+$('wordForm').onsubmit=async e=>{
+ e.preventDefault();if(savingWord)return;
+ const token=githubSessionToken||$('githubToken').value.trim();
+ if(!token.startsWith('github_pat_')){addStatus('Introduce un token granular de GitHub (github_pat_…).');return}
+ const word={id:'it-'+crypto.randomUUID(),it:$('newIt').value.trim(),es:$('newEs').value.trim(),categoria:$('newCat').value};
+ if(!word.it||!word.es||!word.categoria){addStatus('Completa italiano, español y categoría.');return}
+ const sub=$('newSub').value.trim(),example=$('newExample').value.trim();
+ if(sub)word.subcategoria=sub;if(example)word.ejemplo=example;
+ savingWord=true;$('saveWord').disabled=true;$('closeAdd').disabled=true;$('disconnectGitHub').disabled=true;$('saveWord').textContent='Guardando…';addStatus('');
+ try{
+  const updated=await publishWord(word,token);
+  githubSessionToken=token;$('githubToken').value='';
+  storePending([...pendingWords().filter(w=>w.id!==word.id),word]);
+  vocab=updated;refreshCategories();stats();studyDirty=true;
+  $('search').value='';setListMode('all');$('addDialog').close();
+  $('status').textContent='Palabra guardada en GitHub. Estará disponible en los demás dispositivos cuando termine la publicación.';$('status').hidden=false;
+ }catch(err){
+  if([401,403,404].includes(err.status)){githubSessionToken='';$('githubToken').value='';tokenUI()}
+  addStatus(err instanceof TypeError?'No se pudo conectar con GitHub. Comprueba tu conexión.':err.message||'No se pudo guardar.');
+ }finally{savingWord=false;$('saveWord').disabled=false;$('closeAdd').disabled=false;$('disconnectGitHub').disabled=false;$('saveWord').textContent='Guardar en GitHub';}
+};
+
+async function load(){try{let r=await fetch('./vocabulario.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let data=await r.json();if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar vocabulario.json. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
 load();
 </script></body></html>
