@@ -1,0 +1,352 @@
+[
+  {
+    "id": "it-001",
+    "it": "parte",
+    "es": "parte",
+    "categoria": "Sustantivos",
+    "ejemplo": "Una parte di qualcosa."
+  },
+  {
+    "id": "it-002",
+    "it": "sonno",
+    "es": "sueño (ganas de dormir)",
+    "categoria": "Sustantivos",
+    "ejemplo": "Ho sonno."
+  },
+  {
+    "id": "it-003",
+    "it": "sogno",
+    "es": "sueño (lo que sueñas)",
+    "categoria": "Sustantivos",
+    "ejemplo": "Ho fatto un sogno."
+  },
+  {
+    "id": "it-004",
+    "it": "cui",
+    "es": "quien / el cual",
+    "categoria": "Pronombres",
+    "ejemplo": "La persona di cui parlo."
+  },
+  {
+    "id": "it-005",
+    "it": "proposito",
+    "es": "propósito",
+    "categoria": "Sustantivos",
+    "ejemplo": "A proposito, come stai?"
+  },
+  {
+    "id": "it-006",
+    "it": "altrettanto",
+    "es": "igualmente",
+    "categoria": "Adverbios",
+    "ejemplo": "Buona giornata! — Altrettanto!"
+  },
+  {
+    "id": "it-007",
+    "it": "mancanza",
+    "es": "falta",
+    "categoria": "Sustantivos",
+    "ejemplo": "La mancanza di tempo."
+  },
+  {
+    "id": "it-008",
+    "it": "mancare",
+    "es": "faltar",
+    "categoria": "Verbos",
+    "ejemplo": "Mi mancano le parole."
+  },
+  {
+    "id": "it-009",
+    "it": "ripetere",
+    "es": "repetir",
+    "categoria": "Verbos",
+    "ejemplo": "Puoi ripetere, per favore?"
+  },
+  {
+    "id": "it-010",
+    "it": "canzone",
+    "es": "canción",
+    "categoria": "Sustantivos",
+    "ejemplo": "Mi piace questa canzone."
+  },
+  {
+    "id": "it-011",
+    "it": "migliore",
+    "es": "mejor",
+    "categoria": "Adjetivos",
+    "ejemplo": "È la scelta migliore."
+  },
+  {
+    "id": "it-012",
+    "it": "maggiore",
+    "es": "mayor",
+    "categoria": "Adjetivos",
+    "ejemplo": "Mio fratello maggiore."
+  },
+  {
+    "id": "it-013",
+    "it": "vi va bene?",
+    "es": "¿os viene bien?",
+    "categoria": "Expresiones",
+    "ejemplo": "Domani vi va bene?"
+  },
+  {
+    "id": "it-014",
+    "it": "le va bene?",
+    "es": "¿le viene bien?",
+    "categoria": "Expresiones",
+    "ejemplo": "Le va bene alle tre?"
+  },
+  {
+    "id": "it-015",
+    "it": "pompiere",
+    "es": "bombero",
+    "categoria": "Sustantivos",
+    "ejemplo": "Sono stato pompiere."
+  },
+  {
+    "id": "it-016",
+    "it": "errore",
+    "es": "error",
+    "categoria": "Sustantivos",
+    "ejemplo": "Ho fatto un errore grammaticale."
+  },
+  {
+    "id": "it-017",
+    "it": "sbaglio",
+    "es": "equivocación",
+    "categoria": "Sustantivos",
+    "ejemplo": "Tutti fanno degli sbagli."
+  },
+  {
+    "id": "it-018",
+    "it": "sbagliare",
+    "es": "equivocarse",
+    "categoria": "Verbos",
+    "ejemplo": "Non avere paura di sbagliare."
+  },
+  {
+    "id": "it-019",
+    "it": "obiettivo",
+    "es": "objetivo",
+    "categoria": "Sustantivos",
+    "ejemplo": "Il mio obiettivo è migliorare."
+  },
+  {
+    "id": "it-020",
+    "it": "migliorare",
+    "es": "mejorar",
+    "categoria": "Verbos",
+    "ejemplo": "Voglio migliorare il mio italiano."
+  },
+  {
+    "id": "it-021",
+    "it": "ogni",
+    "es": "cada",
+    "categoria": "Determinantes",
+    "ejemplo": "Studio ogni giorno."
+  },
+  {
+    "id": "it-022",
+    "it": "giorno",
+    "es": "día",
+    "categoria": "Sustantivos",
+    "ejemplo": "Ogni giorno studio italiano."
+  },
+  {
+    "id": "it-023",
+    "it": "sapere",
+    "es": "saber",
+    "categoria": "Verbos",
+    "ejemplo": "So che è importante."
+  },
+  {
+    "id": "it-024",
+    "it": "imparare",
+    "es": "aprender",
+    "categoria": "Verbos",
+    "ejemplo": "Voglio imparare una nuova lingua."
+  },
+  {
+    "id": "it-025",
+    "it": "nuovo",
+    "es": "nuevo",
+    "categoria": "Adjetivos",
+    "ejemplo": "Una nuova lingua."
+  },
+  {
+    "id": "it-026",
+    "it": "lingua",
+    "es": "idioma / lengua",
+    "categoria": "Sustantivos",
+    "ejemplo": "Studio una lingua straniera."
+  },
+  {
+    "id": "it-027",
+    "it": "richiedere",
+    "es": "requerir",
+    "categoria": "Verbos",
+    "ejemplo": "Imparare richiede tempo."
+  },
+  {
+    "id": "it-028",
+    "it": "tempo",
+    "es": "tiempo",
+    "categoria": "Sustantivos",
+    "ejemplo": "Ci vuole tempo."
+  },
+  {
+    "id": "it-029",
+    "it": "pazienza",
+    "es": "paciencia",
+    "categoria": "Sustantivos",
+    "ejemplo": "Abbi pazienza."
+  },
+  {
+    "id": "it-030",
+    "it": "impegno",
+    "es": "esfuerzo / compromiso",
+    "categoria": "Sustantivos",
+    "ejemplo": "Grazie per il tuo impegno."
+  },
+  {
+    "id": "it-031",
+    "it": "a volte",
+    "es": "a veces",
+    "categoria": "Adverbios",
+    "ejemplo": "A volte mi mancano le parole."
+  },
+  {
+    "id": "it-032",
+    "it": "parola",
+    "es": "palabra",
+    "categoria": "Sustantivos",
+    "ejemplo": "Non conosco questa parola."
+  },
+  {
+    "id": "it-033",
+    "it": "fare",
+    "es": "hacer",
+    "categoria": "Verbos",
+    "ejemplo": "Faccio degli errori."
+  },
+  {
+    "id": "it-034",
+    "it": "ma",
+    "es": "pero",
+    "categoria": "Conjunciones",
+    "ejemplo": "È difficile, ma non importa."
+  },
+  {
+    "id": "it-035",
+    "it": "non importa",
+    "es": "no importa",
+    "categoria": "Expresiones",
+    "ejemplo": "Non importa, riprova."
+  },
+  {
+    "id": "it-036",
+    "it": "cercare",
+    "es": "buscar / intentar",
+    "categoria": "Verbos",
+    "ejemplo": "Cerco di imparare."
+  },
+  {
+    "id": "it-037",
+    "it": "sempre",
+    "es": "siempre",
+    "categoria": "Adverbios",
+    "ejemplo": "Cerco sempre di migliorare."
+  },
+  {
+    "id": "it-038",
+    "it": "perdere",
+    "es": "perder",
+    "categoria": "Verbos",
+    "ejemplo": "Non perdere la motivazione."
+  },
+  {
+    "id": "it-039",
+    "it": "motivazione",
+    "es": "motivación",
+    "categoria": "Sustantivos",
+    "ejemplo": "Non perdere la motivazione."
+  },
+  {
+    "id": "it-040",
+    "it": "singolo",
+    "es": "individual / único",
+    "categoria": "Adjetivos",
+    "ejemplo": "Un singolo esempio."
+  },
+  {
+    "id": "it-041",
+    "it": "solo",
+    "es": "solo",
+    "categoria": "Adjetivos",
+    "ejemplo": "Sono solo."
+  },
+  {
+    "id": "it-042",
+    "it": "single",
+    "es": "soltero",
+    "categoria": "Adjetivos",
+    "ejemplo": "Sono single."
+  },
+  {
+    "id": "it-043",
+    "it": "lo",
+    "es": "lo",
+    "categoria": "Pronombres",
+    "ejemplo": "Lo vedo."
+  },
+  {
+    "id": "it-044",
+    "it": "la",
+    "es": "la",
+    "categoria": "Pronombres",
+    "ejemplo": "La vedo."
+  },
+  {
+    "id": "it-045",
+    "it": "gli",
+    "es": "le (a él)",
+    "categoria": "Pronombres",
+    "ejemplo": "Gli parlo."
+  },
+  {
+    "id": "it-046",
+    "it": "le",
+    "es": "le (a ella)",
+    "categoria": "Pronombres",
+    "ejemplo": "Le parlo."
+  },
+  {
+    "id": "it-047",
+    "it": "mi",
+    "es": "me",
+    "categoria": "Pronombres",
+    "ejemplo": "Mi piace."
+  },
+  {
+    "id": "it-048",
+    "it": "dai",
+    "es": "de los / desde los",
+    "categoria": "Preposiciones",
+    "ejemplo": "Imparo dai miei sbagli."
+  },
+  {
+    "id": "it-049",
+    "it": "mio",
+    "es": "mi / mío",
+    "categoria": "Determinantes",
+    "ejemplo": "Il mio italiano."
+  },
+  {
+    "id": "it-050",
+    "it": "miei",
+    "es": "mis / míos",
+    "categoria": "Determinantes",
+    "ejemplo": "I miei amici."
+  }
+]
