@@ -10,6 +10,22 @@
 body{overflow-x:hidden}.swipe-area{position:relative;overflow:hidden;padding:0 1px 5px;border-radius:26px;margin:0 -1px}.flash{touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .23s ease,opacity .23s ease,background .15s}.flash.dragging{transition:none;cursor:grabbing}.flash.swipe-easy{background:#e2f1e7;border-color:#82b69a}.flash.swipe-hard{background:#f8eed5;border-color:#d6b66e}.swipe-label{position:absolute;top:17px;right:17px;padding:7px 10px;border-radius:9px;font-weight:800;font-size:12px;opacity:0;pointer-events:none}.flash.swipe-easy .swipe-label{opacity:1;color:#176247;background:#cbe9d3}.flash.swipe-hard .swipe-label{opacity:1;color:#795511;background:#f2dfaf}.swipe-legend{display:flex;justify-content:space-between;margin:9px 5px 0;font-size:12px;font-weight:750}.swipe-legend span:first-child{color:#176247}.swipe-legend span:last-child{color:#795511}@media(prefers-reduced-motion:reduce){.flash{transition:none}}
 
 .toolbar{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,.91fr) minmax(0,1.52fr) minmax(0,1.18fr);gap:6px;align-items:stretch;margin-bottom:12px}.toolbar>*{width:100%;min-width:0;height:43px;padding:0 6px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font-size:clamp(11px,3.2vw,14px);font-weight:700;white-space:nowrap}.toolbar button.active{background:var(--green);border-color:var(--green);color:white}.toolbar select{font-weight:650;text-overflow:ellipsis}.flash{padding:0}.card-face{border:0;background:transparent;color:inherit;width:100%;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px 38px;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:24px}.audio{position:absolute;z-index:2;right:13px;top:11px;margin:0;width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid #d5e0d7;background:#fff;color:var(--green);font-size:23px;border-radius:50%;line-height:1}.swipe-label{right:67px;top:20px}.ratings{margin-top:16px}
+
+/* Fit the study view to the actual visible screen, including iPhone safe areas. */
+html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
+main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh - 74px - env(safe-area-inset-bottom));max-height:100%;overflow:hidden;display:flex;flex-direction:column;min-height:0;padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
+.stats{flex-shrink:0;margin-bottom:14px}.stat{padding:10px 8px}.stat b{font-size:21px}.toolbar{flex-shrink:0;margin-bottom:4px}
+#study,#library{display:flex;flex-direction:column;flex:1;min-height:0}#session{display:flex;flex-direction:column;flex:1;min-height:0}
+.progress{flex-shrink:0;margin:8px 0 9px}.swipe-area{flex:1;min-height:0;max-height:430px;overflow:visible;padding:0;margin:0}
+.flash{height:100%;min-height:0;touch-action:none;overflow:visible;transform-origin:center center}
+.card-face{height:100%;min-height:0;touch-action:none;padding:42px 14px 28px}
+.swipe-legend,.secondary,#actions,.note{flex-shrink:0}.swipe-legend{margin-top:7px}.secondary{margin-top:10px}.ratings{margin-top:8px}.ratings button{padding:10px 4px}.note{margin:8px 0 2px}
+#library #list{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0}
+.flash.enter-left{animation:enter-left .23s ease-out}.flash.enter-right{animation:enter-right .23s ease-out}
+@keyframes enter-left{from{transform:translateX(26px);opacity:.2}to{transform:translateX(0);opacity:1}}
+@keyframes enter-right{from{transform:translateX(-26px);opacity:.2}to{transform:translateX(0);opacity:1}}
+@media(max-height:650px){main{padding-top:calc(8px + env(safe-area-inset-top))}.stats{margin-bottom:8px}.stat{padding:6px 7px}.stat b{font-size:19px}.toolbar>*{height:38px}.progress{margin:5px 0}.note{display:none}.card-face{padding:35px 12px 23px}.word{font-size:clamp(21px,6.5vw,32px);margin:7px 0}.example{font-size:12px;margin:0 0 4px}.secondary{margin-top:7px}.secondary button{padding:8px}.ratings button{padding:7px 3px}.audio{width:39px;height:39px;top:8px;right:9px}.tag{top:12px;left:12px}.hint{bottom:8px}}
+@media(prefers-reduced-motion:reduce){.flash.enter-left,.flash.enter-right{animation:none}}
 </style>
 </head>
 <body><main>
@@ -36,36 +52,75 @@ function list(){let q=$('search').value.toLowerCase().trim();$('list').replaceCh
 function tab(name){let s=name==='study';$('study').hidden=!s;$('library').hidden=s;$('studyTab').classList.toggle('active',s);$('libraryTab').classList.toggle('active',!s);if(!s)list()}
 $('face').onclick=()=>{if(Date.now()<ignoreClickUntil||animating)return;flipped=!flipped;render()};$('audio').onclick=e=>{e.stopPropagation();speak(current)};$('ratings').onclick=e=>{let b=e.target.closest('[data-grade]');if(b)grade(b.dataset.grade)};$('skip').onclick=()=>{if(current&&queue.length){queue.push(current);next()}};$('shuffle').onclick=()=>{if(current){queue.push(current);shuffle(queue);next()}};$('direction').onclick=()=>{reverse=!reverse;flipped=false;$('direction').textContent=reverse?'ES → IT':'IT → ES';render()};$('category').onchange=refill;$('dueMode').onclick=()=>setMode('due');$('allMode').onclick=()=>setMode('all');$('practiceAll').onclick=()=>{$('category').value='';setMode('all')};$('search').oninput=list;$('studyTab').onclick=()=>tab('study');$('libraryTab').onclick=()=>tab('library');
 
-// Horizontal swipe: left = easy, right = hard. A tap still flips the card.
+// Swipe with explicit iOS/Android touch handling and mouse/pen pointer handling.
 let pointer=null,startX=0,startY=0,dx=0,horizontal=false,ignoreClickUntil=0,animating=false;
 const swipeCard=$('card');
 function resetSwipe(){swipeCard.classList.remove('dragging','swipe-easy','swipe-hard');swipeCard.style.transform='';swipeCard.style.opacity='';}
-swipeCard.addEventListener('pointerdown',e=>{
- if(e.target.closest('#audio')||!current||animating||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
- pointer=e.pointerId;startX=e.clientX;startY=e.clientY;dx=0;horizontal=false;
-});
-swipeCard.addEventListener('pointermove',e=>{
- if(e.pointerId!==pointer)return;
- const x=e.clientX-startX,y=e.clientY-startY;
- if(!horizontal){if(Math.abs(x)<12||Math.abs(x)<=Math.abs(y)*1.15)return;horizontal=true;swipeCard.setPointerCapture(e.pointerId);swipeCard.classList.add('dragging')}
- dx=x;swipeCard.style.transform='translateX('+dx+'px) rotate('+Math.max(-12,Math.min(12,dx/18))+'deg)';
- swipeCard.classList.toggle('swipe-easy',dx< -25);swipeCard.classList.toggle('swipe-hard',dx>25);$('swipeLabel').textContent=dx<0?'FÁCIL':'DIFÍCIL';
-});
-function endSwipe(e,cancelled=false){
- if(e.pointerId!==pointer)return;
- let moved=horizontal;pointer=null;horizontal=false;
- if(moved)ignoreClickUntil=Date.now()+450;
+function beginSwipe(id,x,y){
+ if(!current||animating||pointer!==null)return;
+ pointer=id;startX=x;startY=y;dx=0;horizontal=false;
+ swipeCard.classList.remove('enter-left','enter-right');
+}
+function moveSwipe(id,x,y){
+ if(id!==pointer)return false;
+ const delta=x-startX,vertical=y-startY;
+ if(!horizontal){if(Math.abs(delta)<7||Math.abs(delta)<Math.abs(vertical)*.8)return false;horizontal=true;swipeCard.classList.add('dragging')}
+ dx=delta;
+ swipeCard.style.transform='translate3d('+dx+'px,0,0) rotate('+Math.max(-14,Math.min(14,dx/15))+'deg)';
+ swipeCard.classList.toggle('swipe-easy',dx< -12);swipeCard.classList.toggle('swipe-hard',dx>12);
+ $('swipeLabel').textContent=dx<0?'FÁCIL':'DIFÍCIL';
+ return true;
+}
+function endSwipe(id,cancelled=false){
+ if(id!==pointer)return;
+ const moved=horizontal;pointer=null;horizontal=false;
+ if(moved)ignoreClickUntil=Date.now()+550;
  swipeCard.classList.remove('dragging');
- const threshold=Math.min(105,swipeCard.clientWidth*.25);
+ const threshold=Math.min(80,swipeCard.clientWidth*.21);
  if(!cancelled&&moved&&Math.abs(dx)>=threshold&&current){
   animating=true;const gradeType=dx<0?'easy':'hard';const sign=dx<0?-1:1;
-  swipeCard.style.transform='translateX('+sign*(swipeCard.clientWidth+85)+'px) rotate('+sign*16+'deg)';swipeCard.style.opacity='0';
-  setTimeout(()=>{swipeCard.style.transition='none';resetSwipe();grade(gradeType);swipeCard.getBoundingClientRect();swipeCard.style.transition='';animating=false},220);
- } else resetSwipe();
+  swipeCard.style.transform='translate3d('+sign*(swipeCard.clientWidth+100)+'px,0,0) rotate('+sign*18+'deg)';swipeCard.style.opacity='0';
+  // Always advance after the exit animation, even if a transitionend event is lost.
+  setTimeout(()=>{
+   swipeCard.style.transition='none';resetSwipe();grade(gradeType);
+   swipeCard.getBoundingClientRect();swipeCard.style.transition='';
+   if(current){swipeCard.classList.add(sign<0?'enter-left':'enter-right')}
+   animating=false;
+  },245);
+ }else resetSwipe();
 }
-swipeCard.addEventListener('pointerup',e=>endSwipe(e));
-swipeCard.addEventListener('pointercancel',e=>endSwipe(e,true));
-swipeCard.addEventListener('lostpointercapture',e=>endSwipe(e,true));
+swipeCard.addEventListener('animationend',()=>swipeCard.classList.remove('enter-left','enter-right'));
+// Touch events are primary on touchscreens; prevent native scrolling once a drag begins.
+swipeCard.addEventListener('touchstart',e=>{
+ if(e.target.closest('#audio')||e.touches.length!==1)return;
+ const t=e.changedTouches[0];beginSwipe('t'+t.identifier,t.clientX,t.clientY);
+},{passive:true});
+swipeCard.addEventListener('touchmove',e=>{
+ const t=[...e.changedTouches].find(t=>'t'+t.identifier===pointer);if(!t)return;
+ if(moveSwipe('t'+t.identifier,t.clientX,t.clientY)||Math.abs(t.clientY-startY)>8){
+  if(e.cancelable)e.preventDefault();
+ }
+},{passive:false});
+swipeCard.addEventListener('touchend',e=>{
+ const t=[...e.changedTouches].find(t=>'t'+t.identifier===pointer);if(!t)return;
+ if(horizontal&&e.cancelable)e.preventDefault();
+ endSwipe('t'+t.identifier);
+},{passive:false});
+swipeCard.addEventListener('touchcancel',e=>{
+ const t=[...e.changedTouches].find(t=>'t'+t.identifier===pointer);if(t)endSwipe('t'+t.identifier,true);
+},{passive:true});
+// Mouse/pen: keep the original touch-independent desktop gesture.
+swipeCard.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||e.target.closest('#audio')||!e.isPrimary||e.button!==0)return;
+ beginSwipe(e.pointerId,e.clientX,e.clientY);
+});
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||e.pointerId!==pointer)return;
+ if(moveSwipe(e.pointerId,e.clientX,e.clientY)&&e.cancelable)e.preventDefault();
+});
+window.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endSwipe(e.pointerId)});
+window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(e.pointerId,true)});
+window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
 async function load(){try{let r=await fetch('./vocabulario.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let data=await r.json();if(!Array.isArray(data)||!data.every(w=>w.id&&w.it&&w.es&&w.categoria))throw Error('Formato inválido');vocab=data;for(let cat of [...new Set(vocab.map(w=>w.categoria))].sort()){let o=document.createElement('option');o.value=cat;o.textContent=cat;$('category').append(o)}stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar vocabulario.json. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
 load();
 </script></body></html>
