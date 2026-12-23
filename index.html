@@ -247,5 +247,5 @@ $('wordForm').onsubmit=async e=>{
 };
 
 async function load(){try{await ensureAccess();let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar el vocabulario sincronizado. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
-syncProgress();load();
+load();
 </script></body></html>
