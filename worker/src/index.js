@@ -15,8 +15,9 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404);
     if (request.method === 'GET') {
-      const { results } = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
-      return json({ vocabulario: results.map(row => JSON.parse(row.data)) });
+      const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
+      const rows = result.results || [];
+      return json({ vocabulario: rows.map(row => JSON.parse(row.data)) });
     }
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     const word = await request.json().catch(() => null);
@@ -24,7 +25,8 @@ export default {
     const existing = await env.DB.prepare('SELECT data FROM palabras').all();
     if (existing.results.some(row => { const w = JSON.parse(row.data); return normalize(w.it) === normalize(word.it) && normalize(w.es) === normalize(word.es) && w.categoria === word.categoria && normalize(w.subcategoria) === normalize(word.subcategoria); })) return json({ error: 'Esta palabra ya existe en esa categoría.' }, 409);
     await env.DB.prepare('INSERT INTO palabras (id, data, orden) VALUES (?, ?, COALESCE((SELECT MAX(orden)+1 FROM palabras), 1))').bind(word.id, JSON.stringify(word)).run();
-    const { results } = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
-    return json({ vocabulario: results.map(row => JSON.parse(row.data)) }, 201);
+    const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
+    const rows = result.results || [];
+    return json({ vocabulario: rows.map(row => JSON.parse(row.data)) }, 201);
   }
 };
