@@ -191,10 +191,8 @@ async function ensureAccess(){
     const type=r.headers.get('content-type')||'';
     if(r.ok&&type.includes('application/json')){accessReady=true;return true;}
   }catch{}
-  if(!sessionStorage.getItem('access-redirected')){
-    sessionStorage.setItem('access-redirected','1');
-    location.assign(ACCESS_LOGIN);
-  }
+  sessionStorage.setItem('access-redirected','1');
+  location.assign(ACCESS_LOGIN);
   return false;
 }
 ensureAccess().then(ok=>{if(ok)sessionStorage.removeItem('access-redirected')});
@@ -247,5 +245,7 @@ $('wordForm').onsubmit=async e=>{
 };
 
 async function load(){try{await ensureAccess();let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar el vocabulario sincronizado. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
+const loadAfterAccess=load;
+load=async()=>{if(await ensureAccess())return loadAfterAccess()};
 load();
 </script></body></html>
