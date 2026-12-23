@@ -217,7 +217,9 @@ $('closeAdd').onclick=()=>{if(!savingWord)$('addDialog').close()};
 $('addDialog').addEventListener('cancel',e=>{if(savingWord)e.preventDefault()});
 $('addDialog').addEventListener('close',()=>{$('githubToken').value=''});
 async function publishWord(word){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(word),credentials:'include'});
+  // text/plain is a CORS-safelisted content type, so Access can authenticate
+  // the actual request instead of intercepting a preflight OPTIONS request.
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(word),credentials:'include'});
   if(!r.ok){const detail=await r.json().catch(()=>({}));throw Object.assign(new Error(detail.error||'No se pudo guardar la palabra (HTTP '+r.status+').'),{status:r.status});}
   const result=await r.json();
   if(!Array.isArray(result.vocabulario))throw Error('La API devolvió un formato inválido.');
