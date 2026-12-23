@@ -179,7 +179,7 @@ window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(
 window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
 
 const API='https://italiano-vocabulario.albertocolino498.workers.dev/api/vocabulario';
-const ACCESS_LOGIN='https://albertocolino498.cloudflareaccess.com/cdn-cgi/access/login/italiano-vocabulario.albertocolino498.workers.dev?redirect_url='+encodeURIComponent(location.href);
+const ACCESS_LOGIN=API+'?redirect_url='+encodeURIComponent(location.href);
 let accessReady=false;
 async function ensureAccess(){
   if(accessReady)return true;
