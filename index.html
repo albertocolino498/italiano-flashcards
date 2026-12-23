@@ -179,6 +179,22 @@ window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(
 window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
 
 const API='https://italiano-vocabulario.albertocolino498.workers.dev/api/vocabulario';
+const ACCESS_LOGIN='https://albertocolino498.cloudflareaccess.com/cdn-cgi/access/login/italiano-vocabulario.albertocolino498.workers.dev?redirect_url='+encodeURIComponent(location.href);
+let accessReady=false;
+async function ensureAccess(){
+  if(accessReady)return true;
+  try{
+    const r=await fetch(API,{method:'GET',credentials:'include',cache:'no-store'});
+    const type=r.headers.get('content-type')||'';
+    if(r.ok&&type.includes('application/json')){accessReady=true;return true;}
+  }catch{}
+  if(!sessionStorage.getItem('access-redirected')){
+    sessionStorage.setItem('access-redirected','1');
+    location.assign(ACCESS_LOGIN);
+  }
+  return false;
+}
+ensureAccess().then(ok=>{if(ok)sessionStorage.removeItem('access-redirected')});
 const PENDING_KEY='parole-published-pending-v1';
 let savingWord=false;
 const validVocab=data=>Array.isArray(data)&&data.every(w=>w&&typeof w.id==='string'&&typeof w.it==='string'&&typeof w.es==='string'&&typeof w.categoria==='string');

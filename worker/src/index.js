@@ -1,32 +1,38 @@
-const cors = {
-  'Access-Control-Allow-Origin': 'https://yetvu.com',
+const allowedOrigins = new Set([
+  'https://yetvu.com',
+  'https://www.yetvu.com',
+  'https://italiano-flashcards-dw7.pages.dev'
+]);
+const corsFor = origin => ({
+  'Access-Control-Allow-Origin': allowedOrigins.has(origin) ? origin : 'https://yetvu.com',
   'Access-Control-Allow-Credentials': 'true',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Vary': 'Origin'
-};
-const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+});
+const json = (body, status = 200, origin = '') => new Response(JSON.stringify(body), { status, headers: { ...corsFor(origin), 'Content-Type': 'application/json; charset=utf-8' } });
 const normalize = s => String(s || '').trim().normalize('NFC').toLocaleLowerCase();
 const valid = w => w && typeof w.id === 'string' && typeof w.it === 'string' && typeof w.es === 'string' && typeof w.categoria === 'string';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404);
+    const origin = request.headers.get('Origin') || '';
+    if (request.method === 'OPTIONS') return new Response(null, { headers: corsFor(origin) });
+    if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404, origin);
     if (request.method === 'GET') {
       const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
       const rows = result.results || [];
-      return json({ vocabulario: rows.map(row => JSON.parse(row.data)) });
+      return json({ vocabulario: rows.map(row => JSON.parse(row.data)) }, 200, origin);
     }
-    if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+    if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, origin);
     const word = await request.json().catch(() => null);
-    if (!valid(word) || !word.it.trim() || !word.es.trim() || !word.categoria.trim()) return json({ error: 'Datos incompletos' }, 400);
+    if (!valid(word) || !word.it.trim() || !word.es.trim() || !word.categoria.trim()) return json({ error: 'Datos incompletos' }, 400, origin);
     const existing = await env.DB.prepare('SELECT data FROM palabras').all();
-    if (existing.results.some(row => { const w = JSON.parse(row.data); return normalize(w.it) === normalize(word.it) && normalize(w.es) === normalize(word.es) && w.categoria === word.categoria && normalize(w.subcategoria) === normalize(word.subcategoria); })) return json({ error: 'Esta palabra ya existe en esa categoría.' }, 409);
+    if (existing.results.some(row => { const w = JSON.parse(row.data); return normalize(w.it) === normalize(word.it) && normalize(w.es) === normalize(word.es) && w.categoria === word.categoria && normalize(w.subcategoria) === normalize(word.subcategoria); })) return json({ error: 'Esta palabra ya existe en esa categoría.' }, 409, origin);
     await env.DB.prepare('INSERT INTO palabras (id, data, orden) VALUES (?, ?, COALESCE((SELECT MAX(orden)+1 FROM palabras), 1))').bind(word.id, JSON.stringify(word)).run();
     const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
     const rows = result.results || [];
-    return json({ vocabulario: rows.map(row => JSON.parse(row.data)) }, 201);
+    return json({ vocabulario: rows.map(row => JSON.parse(row.data)) }, 201, origin);
   }
 };
