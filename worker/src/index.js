@@ -24,6 +24,18 @@ export default {
       if (target === 'https://yetvu.com/' || target === 'https://www.yetvu.com/') return Response.redirect(target, 302);
       return new Response('Invalid redirect', { status: 400 });
     }
+    const user = request.headers.get('Cf-Access-Authenticated-User-Email');
+    if (url.pathname === '/api/progreso') {
+      if (!user) return json({ error: 'Access authentication required' }, 401, origin);
+      if (request.method === 'GET') {
+        const result = await env.DB.prepare('SELECT palabra_id, level, due, learned FROM progreso WHERE usuario = ?').bind(user).all();
+        return json({ progreso: Object.fromEntries((result.results || []).map(r => [r.palabra_id, { level: r.level, due: r.due, learned: !!r.learned }])) }, 200, origin);
+      }
+      const p = await request.json().catch(() => null);
+      if (!p || typeof p.id !== 'string') return json({ error: 'Datos incompletos' }, 400, origin);
+      await env.DB.prepare('INSERT INTO progreso (usuario, palabra_id, level, due, learned) VALUES (?, ?, ?, ?, ?) ON CONFLICT(usuario, palabra_id) DO UPDATE SET level=excluded.level, due=excluded.due, learned=excluded.learned').bind(user, p.id, Number(p.level) || 0, Number(p.due) || 0, p.learned ? 1 : 0).run();
+      return json({ ok: true }, 200, origin);
+    }
     if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404, origin);
     if (request.method === 'GET') {
       const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();

@@ -69,6 +69,8 @@ const $=id=>document.getElementById(id);let vocab=[],queue=[],current=null,flipp
 const KEY='parole-progress-v1';try{progress=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
 const day=86400000;function isLearned(w){let p=progress[w.id];return !!p&&(p.learned===true||(p.learned===undefined&&(p.level||0)>=3))}function isDue(w){return !isLearned(w)&&(!progress[w.id]||progress[w.id].due<=Date.now())}function stats(){ $('total').textContent=vocab.length;$('due').textContent=vocab.filter(isDue).length;$('learned').textContent=vocab.filter(isLearned).length;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch{$('status').textContent='El navegador no permite guardar el progreso.';$('status').hidden=false;}stats();}
+async function syncProgress(){try{const r=await fetch(PROGRESS_API,{credentials:'include',cache:'no-store'});if(!r.ok)return;const data=await r.json();progress={...progress,...(data.progreso||{})};save()}catch{}}
+function syncOne(id){const p=progress[id];if(p)fetch(PROGRESS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'include',body:JSON.stringify({id,...p})}).catch(()=>{})}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function refill(){let cat=$('category').value;queue=vocab.filter(w=>!isLearned(w)&&(!cat||w.categoria===cat)&&(mode==='all'||isDue(w)));shuffle(queue);initial=queue.length;done=0;next();}
 function next(){current=queue.shift()||null;flipped=false;render()}
@@ -82,13 +84,13 @@ function grade(type){
  else if(type==='hard'){progress[id]={level:0,due:Date.now()+day,learned:false};done++}
  else if(type==='easy'){progress[id]={level:3,due:0,learned:true};done++}
  else return;
- save();next();
+ save();syncOne(id);next();
 }
 function setMode(m){mode=m;$('dueMode').classList.toggle('active',m==='due');$('allMode').classList.toggle('active',m==='all');refill()}
 function removeLearned(w){
  if(!isLearned(w))return;
  progress[w.id]={level:0,due:0,learned:false};
- studyDirty=true;save();list();
+ studyDirty=true;save();syncOne(w.id);list();
 }
 function setListMode(m){listMode=m;$('libraryAll').classList.toggle('active',m==='all');$('libraryLearned').classList.toggle('active',m==='learned');$('libraryAll').setAttribute('aria-pressed',String(m==='all'));$('libraryLearned').setAttribute('aria-pressed',String(m==='learned'));list();}
 function list(){
@@ -179,6 +181,7 @@ window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(
 window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
 
 const API='https://italiano-vocabulario.albertocolino498.workers.dev/api/vocabulario';
+const PROGRESS_API='https://italiano-vocabulario.albertocolino498.workers.dev/api/progreso';
 const ACCESS_LOGIN='https://italiano-vocabulario.albertocolino498.workers.dev/auth?redirect_url='+encodeURIComponent('https://yetvu.com/');
 let accessReady=false;
 async function ensureAccess(){
@@ -244,5 +247,5 @@ $('wordForm').onsubmit=async e=>{
 };
 
 async function load(){try{await ensureAccess();let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar el vocabulario sincronizado. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
-load();
+syncProgress();load();
 </script></body></html>
