@@ -19,6 +19,11 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     if (request.method === 'OPTIONS') return new Response(null, { headers: corsFor(origin) });
+    if (url.pathname === '/auth') {
+      const target = url.searchParams.get('redirect_url');
+      if (target === 'https://yetvu.com/' || target === 'https://www.yetvu.com/') return Response.redirect(target, 302);
+      return new Response('Invalid redirect', { status: 400 });
+    }
     if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404, origin);
     if (request.method === 'GET') {
       const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
