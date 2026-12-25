@@ -69,7 +69,7 @@ const $=id=>document.getElementById(id);let vocab=[],queue=[],current=null,flipp
 const KEY='parole-progress-v1';try{progress=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
 const day=86400000;function isLearned(w){let p=progress[w.id];return !!p&&(p.learned===true||(p.learned===undefined&&(p.level||0)>=3))}function isDue(w){return !isLearned(w)&&(!progress[w.id]||progress[w.id].due<=Date.now())}function stats(){ $('total').textContent=vocab.length;$('due').textContent=vocab.filter(isDue).length;$('learned').textContent=vocab.filter(isLearned).length;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch{$('status').textContent='El navegador no permite guardar el progreso.';$('status').hidden=false;}stats();}
-async function syncProgress(){try{const r=await fetch(PROGRESS_API,{credentials:'include',cache:'no-store'});if(!r.ok)return;const data=await r.json();progress={...progress,...(data.progreso||{})};save()}catch{}}
+async function syncProgress(){try{const r=await fetch(PROGRESS_API,{credentials:'include',cache:'no-store'});if(!r.ok)return;const data=await r.json();progress=data.progreso||{};save()}catch{}}
 function syncOne(id){const p=progress[id];if(p)fetch(PROGRESS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'include',body:JSON.stringify({id,...p})}).catch(()=>{})}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function refill(){let cat=$('category').value;queue=vocab.filter(w=>!isLearned(w)&&(!cat||w.categoria===cat)&&(mode==='all'||isDue(w)));shuffle(queue);initial=queue.length;done=0;next();}
@@ -247,7 +247,7 @@ $('wordForm').onsubmit=async e=>{
  }finally{savingWord=false;$('saveWord').disabled=false;$('closeAdd').disabled=false;$('disconnectGitHub').disabled=false;$('saveWord').textContent='Guardar palabra';}
 };
 
-async function load(){try{if(!await ensureAccess()){throw Error('Esperando autenticación de Cloudflare')}let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent=e.message==='Esperando autenticación de Cloudflare'?'Inicia sesión con Cloudflare y vuelve a abrir la app.':'No se pudo cargar el vocabulario sincronizado ('+e.message+').';$('status').hidden=false;$('session').hidden=true}}
+async function load(){try{if(!await ensureAccess()){throw Error('Esperando autenticación de Cloudflare')}let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);await syncProgress();refreshCategories();stats();refill();list()}catch(e){$('status').textContent=e.message==='Esperando autenticación de Cloudflare'?'Inicia sesión con Cloudflare y vuelve a abrir la app.':'No se pudo cargar el vocabulario sincronizado ('+e.message+').';$('status').hidden=false;$('session').hidden=true}}
 const loadAfterAccess=load;
 load=async()=>{if(await ensureAccess())return loadAfterAccess()};
 load();
