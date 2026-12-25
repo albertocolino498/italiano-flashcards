@@ -191,8 +191,11 @@ async function ensureAccess(){
     const type=r.headers.get('content-type')||'';
     if(r.ok&&type.includes('application/json')){accessReady=true;return true;}
   }catch{}
-  sessionStorage.setItem('access-redirected','1');
-  location.assign(ACCESS_LOGIN);
+  const last=Number(sessionStorage.getItem('access-redirect-at')||0);
+  if(Date.now()-last>60000){
+    sessionStorage.setItem('access-redirect-at',String(Date.now()));
+    location.assign(ACCESS_LOGIN);
+  }
   return false;
 }
 ensureAccess().then(ok=>{if(ok)sessionStorage.removeItem('access-redirected')});
@@ -244,7 +247,7 @@ $('wordForm').onsubmit=async e=>{
  }finally{savingWord=false;$('saveWord').disabled=false;$('closeAdd').disabled=false;$('disconnectGitHub').disabled=false;$('saveWord').textContent='Guardar palabra';}
 };
 
-async function load(){try{await ensureAccess();let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent='No se pudo cargar el vocabulario sincronizado. Comprueba tu conexión y vuelve a cargar la página.';$('status').hidden=false;$('session').hidden=true}}
+async function load(){try{if(!await ensureAccess()){throw Error('Esperando autenticación de Cloudflare')}let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);refreshCategories();stats();refill();list()}catch(e){$('status').textContent=e.message==='Esperando autenticación de Cloudflare'?'Inicia sesión con Cloudflare y vuelve a abrir la app.':'No se pudo cargar el vocabulario sincronizado ('+e.message+').';$('status').hidden=false;$('session').hidden=true}}
 const loadAfterAccess=load;
 load=async()=>{if(await ensureAccess())return loadAfterAccess()};
 load();
