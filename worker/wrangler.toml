@@ -8,3 +8,11 @@ binding = "DB"
 database_name = "italiano-vocabulario"
 database_id = "fc14c162-1b51-4134-87d7-0cca838c78d6"
 
+[[routes]]
+pattern = "yetvu.com/api/*"
+zone_name = "yetvu.com"
+
+[[routes]]
+pattern = "yetvu.com/auth"
+zone_name = "yetvu.com"
+

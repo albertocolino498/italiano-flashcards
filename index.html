@@ -180,9 +180,9 @@ window.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endSwipe(e.po
 window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endSwipe(e.pointerId,true)});
 window.addEventListener('blur',()=>{if(pointer!==null)endSwipe(pointer,true)});
 
-const API='https://italiano-vocabulario.albertocolino498.workers.dev/api/vocabulario';
-const PROGRESS_API='https://italiano-vocabulario.albertocolino498.workers.dev/api/progreso';
-const ACCESS_LOGIN='https://italiano-vocabulario.albertocolino498.workers.dev/auth?redirect_url='+encodeURIComponent('https://yetvu.com/');
+const API='/api/vocabulario';
+const PROGRESS_API='/api/progreso';
+const ACCESS_LOGIN='/auth?redirect_url='+encodeURIComponent('https://yetvu.com/');
 let accessReady=false;
 async function ensureAccess(){
   if(accessReady)return true;
