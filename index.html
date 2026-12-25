@@ -61,10 +61,8 @@ main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh 
 </form></dialog></main><nav class="nav" aria-label="Navegación"><button id="studyTab" class="active"><span>▣</span>Estudiar</button><button id="libraryTab"><span>≡</span>Vocabulario</button></nav>
 <script>
 'use strict';
-const APP_PASSWORD='6403';
 const loginGate=document.getElementById('loginGate'),loginMain=document.querySelector('main');
-document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();if(document.getElementById('appPassword').value===APP_PASSWORD){loginGate.remove();loginMain.hidden=false;sessionStorage.setItem('yetvu-auth','1')}else document.getElementById('loginError').hidden=false};
-if(sessionStorage.getItem('yetvu-auth')==='1'){loginGate.remove();loginMain.hidden=false}
+loginGate?.remove();loginMain.hidden=false;
 const $=id=>document.getElementById(id);let vocab=[],queue=[],current=null,flipped=false,reverse=true,mode='due',initial=0,done=0,progress={},listMode='all',studyDirty=false;
 document.getElementById('direction').textContent='ES → IT';
 const KEY='parole-progress-v1';try{progress=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
