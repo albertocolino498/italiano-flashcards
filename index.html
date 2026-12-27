@@ -40,6 +40,7 @@ main{height:calc(100vh - 74px - env(safe-area-inset-bottom));height:calc(100dvh 
 </style>
 <style>
 .phrase-item{width:100%;display:flex;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 5px 16px #173a260d;gap:14px}.phrase-item:hover{border-color:#a9cbb5;box-shadow:0 7px 20px #173a2618}.phrase-item span:first-child{min-width:0;flex:1}.phrase-item strong{font-size:16px;line-height:1.35;white-space:normal}.phrase-item small{display:block;margin-top:5px;font-size:14px;line-height:1.35}.phrase-item time{display:block;color:var(--muted);font-size:11px;margin-top:8px}.phrase-item>span:last-child{font-size:25px;color:var(--green);font-weight:300}
+#phrases:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding-bottom:20px;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body><div id="loginGate" style="position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:24px"><form id="loginForm" style="width:min(360px,100%);background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #173a2618"><h2 style="margin:0 0 16px">Acceso</h2><label style="display:grid;gap:7px;font-size:14px;font-weight:650">Contraseña<input id="appPassword" type="password" inputmode="numeric" autocomplete="current-password" required style="background:white;border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;font-size:18px"></label><p id="loginError" style="color:var(--red);font-size:13px" hidden>Contraseña incorrecta.</p><button class="primary" type="submit" style="margin-top:14px">Entrar</button></form></div><main hidden>
@@ -258,5 +259,5 @@ $('wordForm').onsubmit=async e=>{
 async function load(){try{if(!await ensureAccess()){throw Error('Esperando autenticación de Cloudflare')}let r=await fetch(API,{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let payload=await r.json();let data=payload.vocabulario;if(!validVocab(data))throw Error('Formato inválido');vocab=mergePending(data);await syncProgress();refreshCategories();stats();refill();list()}catch(e){$('status').textContent=e.message==='Esperando autenticación de Cloudflare'?'Inicia sesión con Cloudflare y vuelve a abrir la app.':'No se pudo cargar el vocabulario sincronizado ('+e.message+').';$('status').hidden=false;$('session').hidden=true}}
 const loadAfterAccess=load;
 load=async()=>{if(await ensureAccess())return loadAfterAccess()};
-load();
+ load();tab('phrases');
 </script></body></html>
