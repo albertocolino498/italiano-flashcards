@@ -36,6 +36,19 @@ export default {
       await env.DB.prepare('INSERT INTO progreso (usuario, palabra_id, level, due, learned) VALUES (?, ?, ?, ?, ?) ON CONFLICT(usuario, palabra_id) DO UPDATE SET level=excluded.level, due=excluded.due, learned=excluded.learned').bind(user, p.id, Number(p.level) || 0, Number(p.due) || 0, p.learned ? 1 : 0).run();
       return json({ ok: true }, 200, origin);
     }
+    if (url.pathname === '/api/frases') {
+      if (!user) return json({ error: 'Access authentication required' }, 401, origin);
+      if (request.method === 'GET') {
+        const result = await env.DB.prepare('SELECT id, italiano, espanol, desglose, aprendido_en FROM frases WHERE usuario = ? ORDER BY aprendido_en DESC').bind(user).all();
+        return json({ frases: (result.results || []).map(row => ({ ...row, desglose: JSON.parse(row.desglose) })) }, 200, origin);
+      }
+      if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, origin);
+      const phrase = await request.json().catch(() => null);
+      if (!phrase || typeof phrase.italiano !== 'string' || typeof phrase.espanol !== 'string' || !Array.isArray(phrase.desglose) || !phrase.italiano.trim() || !phrase.espanol.trim()) return json({ error: 'Datos incompletos' }, 400, origin);
+      const id = typeof phrase.id === 'string' && phrase.id ? phrase.id : crypto.randomUUID();
+      await env.DB.prepare('INSERT INTO frases (id, usuario, italiano, espanol, desglose) VALUES (?, ?, ?, ?, ?) ON CONFLICT(usuario, italiano) DO UPDATE SET espanol=excluded.espanol, desglose=excluded.desglose, aprendido_en=unixepoch()').bind(id, user, phrase.italiano.trim(), phrase.espanol.trim(), JSON.stringify(phrase.desglose)).run();
+      return json({ ok: true, id }, 201, origin);
+    }
     if (url.pathname !== '/api/vocabulario') return json({ error: 'Not found' }, 404, origin);
     if (request.method === 'GET') {
       const result = await env.DB.prepare('SELECT data FROM palabras ORDER BY orden, id').all();
